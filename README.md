@@ -5,5 +5,5 @@ Tools for the NanoPLOT project.
 
 Install with
 ```console
-pip install git+https://github.com/Weber-Microscopy-Group/nanoplot_utils.git#subdirectory=lib
+pip install git+https://github.com/Weber-Microscopy-Group/nanoplot_utils.git#subdirectory=py
 ``` 
