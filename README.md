@@ -1,5 +1,5 @@
-# NanoPLOT utils
-Tools for the NanoPLOT project.
+# NanoPLoT utils
+Tools for the NanoPLoT project.
 
 ## Python library
 

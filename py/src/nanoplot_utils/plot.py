@@ -5,6 +5,7 @@ import tempfile
 
 import imageio
 import numpy as np
+import plotly.express as px
 import plotly.graph_objects as go
 
 
@@ -268,3 +269,16 @@ def to_gif(
         frames,
         duration=duration,
     )
+
+
+def clipped_diverging(values, colorscale="RdBu_r", midpoint=0.0, n=256) -> dict:
+    """px.imshow kwargs for a diverging scale with symmetric intensity about
+    `midpoint`, clipped to the data range."""
+    v = np.asarray(values, dtype=float)
+    vmin = min(float(np.nanmin(v)), midpoint)
+    vmax = max(float(np.nanmax(v)), midpoint)
+    m = max(vmax - midpoint, midpoint - vmin) or 1.0
+    lo = 0.5 + (vmin - midpoint) / (2 * m)
+    hi = 0.5 + (vmax - midpoint) / (2 * m)
+    colors = px.colors.sample_colorscale(colorscale, np.linspace(lo, hi, n))
+    return {"color_continuous_scale": colors, "zmin": vmin, "zmax": vmax}

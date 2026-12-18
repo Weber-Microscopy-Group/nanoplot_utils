@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "nanoplot-utils"
 dynamic = ["version"]
-description = ''
+description = 'Utilities built around the NanoPLoT microscopy platform.'
 readme = "README.md"
 requires-python = ">=3.8"
 license = "MIT"
@@ -22,7 +22,13 @@ classifiers = [
   "Programming Language :: Python :: Implementation :: CPython",
   "Programming Language :: Python :: Implementation :: PyPy",
 ]
-dependencies = ["plotly", "numpy", "imageio"]
+dependencies = [
+  "plotly",
+  "numpy",
+  "imageio",
+  "jpk-reader-rs @ git+https://github.com/bicarlsen/jpk_reader.git#subdirectory=py",
+  "polars",
+]
 
 [project.urls]
 Documentation = "https://github.com/Brian Carlsen/nanoplot-utils#readme"
@@ -31,6 +37,9 @@ Source = "https://github.com/Brian Carlsen/nanoplot-utils"
 
 [tool.hatch.version]
 path = "src/nanoplot_utils/__about__.py"
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.envs.types]
 extra-dependencies = ["mypy>=1.0.0"]
